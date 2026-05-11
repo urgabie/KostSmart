@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartKost - Halaman Statis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <a href="index_combined.html" class="logo">
+                <div class="logo">
+                <img src="logogogo.png" alt="Logo KOSTKUY" class="logo-web">
+                <span>SmartKost</span></a>
+            </div>
+            <nav id="nav-buttons">
+                <button onclick="showHome()" class="nav-btn active">Beranda</button>
+                <button onclick="showPackages()" class="nav-btn">Paket/Layanan</button>
+                <button onclick="showBookings()" class="nav-btn" id="bookings-nav">Pemesanan</button>
+                <button onclick="showTracking()" class="nav-btn" id="tracking-nav">Tracking</button>
+                <button onclick="logout()" class="nav-btn logout-btn" id="logout-btn" style="display: none;">Keluar</button>
+                <button onclick="showLogin()" class="nav-btn" id="login-nav">Masuk</button>
+                <button onclick="showRegister()" class="nav-btn" id="register-nav">Daftar</button>
+            </nav>
+            <div class="user-info" id="user-info" style="display: none;">
+                <span>Halo, <strong id="username-display">User</strong>!</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- BERANDA SECTION -->
+        <section id="home-section" class="section active">
+            <div class="hero">
+                <h1>🏠 Selamat Datang di SmartKost</h1>
+                <p>Sistem Manajemen Kost Terpadu - Cari, Pesan, dan Kelola Akomodasi Anda dengan Mudah</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPackages()">🔍 Lihat Paket</button>
+                    <button class="btn btn-secondary" onclick="showRegister()">📝 Daftar Sekarang</button>
+                </div>
+            </div>
+
+            <div class="packages-grid">
+                <div style="background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">👥</div>
+                    <h3>Ribuan Pengguna</h3>
+                    <p style="color: #666;">Dipercaya oleh ribuan mahasiswa dan profesional</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚡</div>
+                    <h3>Proses Cepat</h3>
+                    <p style="color: #666;">Booking hanya dalam beberapa menit saja</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🛡️</div>
+                    <h3>Aman & Terpercaya</h3>
+                    <p style="color: #666;">Perlindungan data dan transaksi terjamin</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOGIN SECTION -->
+        <section id="login-section" class="section">
+            <div class="form-container">
+                <h2>🔐 Masuk</h2>
+                <div id="login-alert"></div>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Masuk</button>
+                </form>
+                <div class="form-link">
+                    Belum punya akun? <a href="#" onclick="showRegister()">Daftar di sini</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTER SECTION -->
+        <section id="register-section" class="section">
+            <div class="form-container">
+                <h2>📝 Daftar Akun Baru</h2>
+                <div id="register-alert"></div>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="register-name">Nama Lengkap</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-phone">No. HP</label>
+                        <input type="tel" id="register-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Konfirmasi Password</label>
+                        <input type="password" id="register-confirm" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Daftar</button>
+                </form>
+                <div class="form-link">
+                    Sudah punya akun? <a href="#" onclick="showLogin()">Masuk di sini</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAKET/LAYANAN SECTION -->
+        <section id="packages-section" class="section">
+            <h2 style="color: #31646d; background: linear-gradient(#3ea2b497, #31646d); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2rem; margin-bottom: 2rem; text-align: center;">PAKET & LAYANAN</h2>
+            <div class="packages-grid" id="packages-grid">
+                <!-- Packages will be loaded here -->
+            </div>
+        </section>
+
+        <!-- DETAIL PAKET SECTION -->
+        <section id="detail-section" class="section">
+            <div class="detail-container">
+                <button class="btn btn-secondary" style="margin-bottom: 1.5rem;" onclick="showPackages()">← Kembali ke Daftar Paket</button>
+                <div class="detail-header">
+                    <h1 id="detail-name"></h1>
+                    <div class="detail-price" id="detail-price"></div>
+                </div>
+                <div class="detail-features" id="detail-features"></div>
+                <div class="detail-actions">
+                    <button class="btn btn-primary" onclick="startBooking()" id="detail-booking-btn">📅 Pesan Sekarang</button>
+                    <button class="btn btn-secondary" onclick="showPackages()">Kembali</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING SECTION -->
+        <section id="booking-section" class="section">
+            <div class="form-container booking-form">
+                <h2>📅 Form Pemesanan</h2>
+                <div id="booking-alert"></div>
+                <div id="booking-must-login" style="display: none;" class="alert alert-error">
+                    Anda harus login terlebih dahulu untuk melakukan pemesanan.
+                    <button class="btn btn-primary" onclick="showLogin()" style="margin-top: 1rem; width: auto;">Masuk Sekarang</button>
+                </div>
+                <form id="booking-form" onsubmit="handleBooking(event)" style="display: none;">
+                    <div class="form-group">
+                        <label>Paket Terpilih</label>
+                        <input type="text" id="booking-package" readonly style="background: #f5f5f5;">
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-checkin">Tanggal Check-in</label>
+                        <input type="date" id="booking-checkin" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-duration">Durasi (Bulan)</label>
+                        <input type="number" id="booking-duration" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-room">Pilih Kamar</label>
+                        <select id="booking-room" required>
+                            <option value="">-- Pilih Kamar --</option>
+                            <option value="A1">Kamar A1</option>
+                            <option value="A2">Kamar A2</option>
+                            <option value="B1">Kamar B1</option>
+                            <option value="B2">Kamar B2</option>
+                            <option value="B1">Kamar C1</option>
+                            <option value="B2">Kamar C2</option>
+                        </select>
+                    </div>
+                    <div style="background: #f8f9ff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <p style="color: #666; margin-bottom: 0.5rem;">Total: <strong id="booking-total" style="color: #667eea; font-size: 1.3rem;">Rp 0</strong></p>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Pesan Sekarang</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- PEMESANAN/BOOKINGS SECTION -->
+        <section id="bookings-section" class="section">
+            <h2 style="color: white; font-size: 2rem; margin-bottom: 2rem; text-align: center;">📋 Riwayat Pemesanan</h2>
+            <div id="bookings-container"></div>
+        </section>
+
+        <!-- TRACKING SECTION -->
+        <section id="tracking-section" class="section">
+            <h2 style="color: white; font-size: 2rem; margin-bottom: 2rem; text-align: center;">📍 Tracking Status</h2>
+            <div id="tracking-container"></div>
+        </section>
+    </div>
+</div><footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <h4>Kontak</h4>
+            <a href="https://wa.me/6282180370967" target="_blank">📱 WhatsApp</a>
+            <a href="mailto:smartkost@gmail.com">✉️ Email</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Alamat</h4>
+            <p>Jl. Indralaya No.666</p>
+            <p>Indralaya, Sumatera Selatan</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 SmartKost. All rights reserved.</p>
+    </div>
+</footer>
+   <script src="js.js"></script>
+</body>
+</html>
